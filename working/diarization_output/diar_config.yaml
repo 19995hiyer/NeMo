@@ -1,0 +1,32 @@
+diarizer:
+  manifest_filepath: null
+  out_dir: D:/Call Rating ASR/NeMo/working/diarization_output
+  overwrite_result: true
+  speaker_embeddings:
+    model_path: titanet_large
+    parameters:
+      window_length_in_sec: 1.5
+      shift_length_in_sec: 0.75
+      min_segment_length_in_sec: 0.5
+      vad_stream_config:
+        frame_length_in_sec: 0.05
+        vad_model_path: vad_marblenet
+        vad_threshold: 0.6
+        vad_history_for_speech_last: 1
+        vad_history_for_noise_last: 1
+        sample_rate: 16000
+  clustering:
+    parameters:
+      oracle_num_speakers: false
+      max_num_speakers: 2
+      min_num_speakers: 1
+      enhanced_diarizer: false
+  asr:
+    model_path: ai4bharat/indic-conformer-600m-multilingual
+    parameters:
+      asr_based_vad: false
+      frame_length_in_sec: 0.05
+      overlap_infer: 0.125
+      semantic_segmentation_shift: 0.1
+      segment_embedding_max_length: 1
+      segment_embedding_min_length: 0.25
